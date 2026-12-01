@@ -13,6 +13,8 @@ MASTER = SHEET / "master.png"                # the one clean portrait every late
 # Where she lives online. One handle everywhere.
 HANDLE = "xiadotfm"
 DOMAIN = "xia.fm"
+SAID = "ZEE uh"                              # how her name is said: two beats, the X sounds like a Z
+VOICE = "liora"                              # her speaking voice for now, one of xAI's own voices, picked by ear
 SOCIALS = {
     "X": "https://x.com/xiadotfm",
     "Instagram": "https://www.instagram.com/xiadotfm/",

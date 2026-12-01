@@ -65,7 +65,7 @@ export const PICS = {
 // a part is plain text, or { t, pic }: a word that puts its own picture on the screen
 export const SPEC = [
   { key: 'made in', pic: 'hall glide', parts: [{ t: 'memphis', pic: 'memphis bridge' }, ', tennessee. on ', { t: 'colossus', pic: 'data hall' }, '.'], note: 'Colossus is the xAI supercomputer in Memphis.' },
-  { key: 'name', pic: 'macro stripe', parts: ['xai with ', { t: 'one letter', pic: 'macro stripe' }, ' moved.'], note: ['The pink stripe is that letter. ', { t: 'The clip', pic: 'macro clip' }, ' is the X.'] },
+  { key: 'name', pic: 'macro stripe', parts: ['xai with ', { t: 'one letter', pic: 'macro stripe' }, ' moved.'], note: ['Say it ZEE uh. The pink stripe is that letter. ', { t: 'The clip', pic: 'macro clip' }, ' is the X.'] },
   { key: 'manager', pic: 'call', parts: [{ t: 'grok', pic: 'call' }, '. never sleeps.'] },
   { key: 'ghostwriter', pic: 'editor', parts: [{ t: 'claude', pic: 'editor' }, '.'] },
   { key: 'sound', pic: 'vocal booth', parts: ['k pop over ', { t: 'memphis phonk', pic: 'vocal booth' }, '. she sings and she raps.'] },
