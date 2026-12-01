@@ -78,7 +78,9 @@ def timeline():
             "(xAI and Grok, Anthropic and Claude, OpenAI, Nvidia, Palantir), (2) crypto and markets (bitcoin, solana, the mood), "
             "(3) US politics where it touches tech and money, (4) designer fashion and supercars if anything is trending.\n"
             f"Return the 10 strongest stories from {since} to today. Every story needs at least one real source link you opened in "
-            "this run (a news article or an X post). Leave out anything you cannot source. Give the fact only as the sources state it.")
+            "this run (a news article or an X post). Leave out anything you cannot source. Give the fact only as the sources state it. "
+            "Name only public figures (heads of companies, politicians, artists). Anyone else in a story is given by their role, "
+            "never by name, in every field.")
     tools = [{"type": "x_search", "from_date": since}, {"type": "web_search"}]
     raw, d = ask(user, system="You are a careful news researcher. Report only what your searches in this run confirm.",
                  tools=tools, schema=STORIES, name="stories", max_turns=8, label="timeline")
