@@ -93,6 +93,7 @@ export const TREE = [
   { path: 'studio/cut.py', what: 'the cutting room: flash cuts, captions, date stamps, drawn cards' },
   { path: 'studio/unsay.py', what: 'lifts one sung word out of a finished take' },
   { path: 'studio/logo.py', what: 'her wordmark, drawn from strokes' },
+  { path: 'site', what: 'this page: the camera, the card, every word on it', dir: true },
   { path: 'media', what: 'her reference pictures', dir: true },
   { path: 'LICENSE', what: 'MIT' },
 ];
