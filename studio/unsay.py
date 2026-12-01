@@ -1,15 +1,15 @@
 """Take one sung word out of a finished song and change nothing else.
 
-  tools/sep/Scripts/python.exe "work/unsay.py" stems "not a spy"     split the master into voice and backing (once, slow)
-  tools/sep/Scripts/python.exe "work/unsay.py" patch "not a spy"     write the master without the word, and fix the line on the song clock
-  tools/sep/Scripts/python.exe "work/unsay.py" both  "not a spy"
+  python "studio/unsay.py" stems "not a spy"     split the master into voice and backing (once, slow)
+  python "studio/unsay.py" patch "not a spy"     write the master without the word, and fix the line on the song clock
+  python "studio/unsay.py" both  "not a spy"
 
 Why: one word had to leave two finished songs with nothing else changed.
 No lane here can re-sing one word inside a finished take, and a new take is a new performance, which would change
 everything. So the word is lifted out: the song is split into its voice and its backing, and for the length of that word
 only the backing plays. Outside that window the master is the approved take, sample for sample.
 
-It runs in its own Python (tools/sep, with torch and demucs) so the main Python's packages are not touched.
+It needs torch and demucs. A separate Python environment for them keeps your main one clean.
 """
 import json
 import subprocess

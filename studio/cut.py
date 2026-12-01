@@ -15,7 +15,7 @@ import her
 W, H, FPS, SR = 1440, 1080, 24, 48000
 CARD_W, CARD_H = 1440, 1080          # every drawn card is laid out for this size
 TALL = False                          # True on the phone canvas (1080 x 1920)
-HANDLE = "@xiadotfm"                  # her X account (the director, 2026-12-01)
+HANDLE = "@xiadotfm"                  # her handle, on the last card of every video
 FONTS = Path("C:/Windows/Fonts")
 PINK, BONE, INK = her.PINK, her.BONE, her.INK
 STAMP = (255, 150, 40)

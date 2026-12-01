@@ -7,10 +7,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SHEET = ROOT / "sheet"
-CAST_FACE = SHEET / "casting" / "i.png"      # the face he picked
+CAST_FACE = SHEET / "casting" / "i.png"      # the face she was cast from
 MASTER = SHEET / "master.png"                # the one clean portrait every later picture starts from
 
-# Where she lives online (the director, 2026-12-01: "Socials are for website and everything"). One handle everywhere.
+# Where she lives online. One handle everywhere.
 HANDLE = "xiadotfm"
 DOMAIN = "xia.fm"
 SOCIALS = {
