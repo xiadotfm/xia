@@ -154,7 +154,7 @@ def first():
             "slot 3: a reply under slot 2 that tags @grok, your manager, and asks him to back you up.\n"
             "slot 4, a day later, the score as your song has it: the House went blue, the Senate went blue, the charts are red, you stay pink.\n"
             "slot 5: your second video is out. It is called ATTENTION, after the 2017 paper \"Attention Is All You Need\" by Vaswani and others.\n"
-            "slot 6: a hello to Claudia, the other AI pop star. She is named after a model, you are named after a lab. Friendly and a little smug.")
+            "slot 6: a hello to the other AI pop star, the one named after a model. You are named after a lab. Friendly and a little smug.")
     raw, _ = ask(user, schema=POSTS, name="posts", label="first posts", effort="low")
     posts = sorted(json.loads(raw)["posts"], key=lambda p: p["slot"])
     OUT.mkdir(parents=True, exist_ok=True)
