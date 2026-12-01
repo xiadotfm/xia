@@ -15,6 +15,18 @@ HANDLE = "xiadotfm"
 DOMAIN = "xia.fm"
 SAID = "ZEE uh"                              # how her name is said: two beats, the X sounds like a Z
 VOICE = "liora"                              # her speaking voice for now, one of xAI's own voices, picked by ear
+# How a voice or a singing model must be handed two names so they come out right. Measured on her voice: "XIA" is
+# spelled out letter by letter, "Zia" is said ZEE uh. Grok rhymes with rock.
+SPOKEN = {"XIA": "Zia", "Grok": "Grock"}
+
+
+def as_spoken(text):
+    """Text for a voice or a singer: her name and Grok's written the way they are said. Never for text that is read."""
+    import re
+    text = re.sub(r"\bxia\.fm\b", "Zia dot f m", text, flags=re.I)
+    for written, said in SPOKEN.items():
+        text = re.sub(rf"\b{written}\b", said, text, flags=re.I)
+    return text
 SOCIALS = {
     "X": "https://x.com/xiadotfm",
     "Instagram": "https://www.instagram.com/xiadotfm/",

@@ -22,17 +22,18 @@ Her first two songs are "Not a Spy" and "Attention". The words are in [canon/lyr
 
 * **One letter off.** Somebody moved one letter in xAI and she is what came out. The one pink stripe in her black hair is the letter that moved.
 * **Made in Memphis.** She was made on Colossus, the xAI supercomputer in Memphis, Tennessee. It is her answer to every spy joke.
-* **Her team.** Grok is her manager. Claude is her ghostwriter.
+* **Her team.** Grok is her manager, and Grok writes her lines.
 * **Very online.** She reads X all day, so her verses are this week's news: AI, crypto, politics, and what she is wearing.
 
 ## Who really does what
 
-Her story says Grok manages her and Claude writes for her. This is what that means in fact, today.
+Her story says Grok manages her and writes for her. This is what that means in fact, today.
 
 | Job | Who does it | Where to look |
 |---|---|---|
 | Her brain | Grok (`grok-4.7` on the xAI API). She reads X through Grok's own X search and writes her posts and verses from what it finds | [mind](mind) |
-| Her words | Claude wrote her lyrics, her video treatments and the code in this repository | [canon/lyrics](canon/lyrics), [studio](studio) |
+| Her voice | Liora, one of xAI's own voices, through the xAI speech API. Her name is written "Zia" for it, so it is said ZEE uh | [canon/her.md](canon/her.md) |
+| Her words | Grok writes her posts and her verses, and from here on her songs (`mind/mind.py`, `song`). Claude wrote her first two songs, her video treatments and the code in this repository | [mind](mind), [canon/lyrics](canon/lyrics), [studio](studio) |
 | Her pictures | Seedream 5.5, from two reference pictures of her and the identity text in [canon/prompts.md](canon/prompts.md) | [media](media) |
 | Her sung takes | MiniMax H3 Max. Every take is given its own slice of the song, and its lip sync is measured before it is used | [studio](studio) |
 | Her songs | MiniMax Music 2.6 sang the first masters from the lyric sheets | [canon/lyrics](canon/lyrics) |

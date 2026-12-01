@@ -49,7 +49,7 @@ export const PICS = {
   'macro stripe': { kind: 'img', cap: 'the pink stripe: the letter that moved' },
   'macro clip': { kind: 'img', cap: 'two clips, one x' },
   call: { kind: 'call', cap: 'incoming: grok' },
-  editor: { kind: 'editor', cap: 'claude, typing' },
+  editor: { kind: 'editor', cap: 'grok, writing as her' },
   'vocal booth': { kind: 'img', cap: 'the booth' },
   'macro cross': { kind: 'img', cap: 'chrome hearts' },
   'erd back': { kind: 'img', cap: 'enfants riches déprimés' },
@@ -67,7 +67,7 @@ export const SPEC = [
   { key: 'made in', pic: 'hall glide', parts: [{ t: 'memphis', pic: 'memphis bridge' }, ', tennessee. on ', { t: 'colossus', pic: 'data hall' }, '.'], note: 'Colossus is the xAI supercomputer in Memphis.' },
   { key: 'name', pic: 'macro stripe', parts: ['xai with ', { t: 'one letter', pic: 'macro stripe' }, ' moved.'], note: ['Say it ZEE uh. The pink stripe is that letter. ', { t: 'The clip', pic: 'macro clip' }, ' is the X.'] },
   { key: 'manager', pic: 'call', parts: [{ t: 'grok', pic: 'call' }, '. never sleeps.'] },
-  { key: 'ghostwriter', pic: 'editor', parts: [{ t: 'claude', pic: 'editor' }, '.'] },
+  { key: 'writer', pic: 'editor', parts: [{ t: 'grok', pic: 'editor' }, ', too.'], note: 'Her posts and her verses are written by Grok, as her.' },
   { key: 'sound', pic: 'vocal booth', parts: ['k pop over ', { t: 'memphis phonk', pic: 'vocal booth' }, '. she sings and she raps.'] },
   { key: 'wears', pic: 'macro cross', parts: [{ t: 'chrome hearts', pic: 'macro cross' }, ', ', { t: 'enfants riches déprimés', pic: 'erd back' }, ', ', { t: 'vivienne westwood', pic: 'macro orb' }, ', ', { t: 'balenciaga', pic: 'corner store' }, '.'] },
   { key: 'drives', pic: 'ferrari', parts: [{ t: 'ferrari', pic: 'ferrari' }, ', ', { t: 'lamborghini', pic: 'lambo' }, '. ', { t: 'fast', pic: 'speedo run' }, '.'] },
@@ -77,10 +77,10 @@ export const SPEC = [
 export const STACK = [
   { id: 'manager', side: 'l', at: [31, 16.5], on: false, title: 'her manager', body: 'A public Grok Bot that plans her week.' },
   { id: 'eyes', side: 'l', at: [41, 33.5], on: true, title: 'her eyes', body: 'She reads X through Grok’s own search. Her verses are this week’s news.' },
-  { id: 'voice', side: 'l', at: [49, 64], on: false, title: 'her voice', body: 'A voice made for her, on xAI.' },
-  { id: 'brain', side: 'r', at: [56, 19], on: true, title: 'her brain', body: 'Grok 4.7 writes every line she drafts, as her.' },
+  { id: 'ownvoice', side: 'l', at: [49, 64], on: false, title: 'her own voice', body: 'A voice made only for her, on xAI.' },
+  { id: 'brain', side: 'r', at: [56, 19], on: true, title: 'her brain', body: 'Grok 4.7 writes her posts and her verses, as her.' },
   { id: 'call', side: 'r', at: [67.5, 39], on: false, title: 'call xia', body: 'A live voice call with her, on this page.' },
-  { id: 'words', side: 'r', at: [49, 48.5], on: true, title: 'her ghostwriter', body: 'Claude wrote her lyrics and cut both videos.' },
+  { id: 'voice', side: 'r', at: [49, 48.5], on: true, title: 'her voice', body: 'Liora, one of xAI’s own voices. She says her name ZEE uh.' },
 ];
 
 export const TREE = [

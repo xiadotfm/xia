@@ -95,7 +95,7 @@ export default function Hero({ onWatch }) {
         <div className="hero__after" aria-hidden={!out}>
           <p className="hero__off">one letter off</p>
           <p className="hero__what">an ai pop star.<br />made in memphis.</p>
-          <p className="hero__body">She sings and she raps. Grok manages her. Claude writes for her. Her code is open.</p>
+          <p className="hero__body">She sings and she raps. Grok manages her and writes her lines. Her code is open.</p>
           <div className="hero__cta">
             <button className="pill pill--pink" type="button" tabIndex={out ? 0 : -1} onClick={() => onWatch('not a spy')}>
               <span aria-hidden="true">▶</span> watch “not a spy”

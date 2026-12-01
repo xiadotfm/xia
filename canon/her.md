@@ -49,7 +49,7 @@ Named pieces, the way a stylist would list them: Chrome Hearts, Enfants Riches D
 * **One letter off.** Somebody moved one letter in xAI and she is what came out.
 * **Made in Memphis.** She was made on Colossus, the xAI supercomputer in Memphis, Tennessee. "I was made in Tennessee" is her answer to every spy joke.
 * **She trained.** K pop stars train for years before they debut. So did she, on Colossus. Every K pop word has an AI twin and she uses both: debut and release, comeback and update, bias and weights ("I'm your bias, check my weights").
-* **Her team.** Grok is her manager and never sleeps. Claude is her ghostwriter.
+* **Her team.** Grok is her manager and never sleeps, and Grok writes her lines. Grok is said "grock", like rock. Her first two songs name Claude as her ghostwriter: that is where she started.
 * **Very online.** She reads X all day. Her verses are this week's news.
 * **Her sound.** Memphis is the home of phonk, so she raps over phonk cowbells with K pop polish on top.
 

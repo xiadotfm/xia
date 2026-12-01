@@ -19,9 +19,10 @@ function Call() {
   );
 }
 
-const BARS = ['attention is all i need', 'eight heads turning', 'when i walk in'];
+// her first answer, word for word as Grok wrote it when asked if she is real and a spy
+const BARS = ['not a person.', 'an ai artist.', 'not a spy.', 'made in memphis.'];
 
-/** Claude typing her bars. */
+/** Grok writing as her. */
 function Editor() {
   const reduce = useReducedMotion();
   const full = BARS.join('\n');
@@ -33,7 +34,7 @@ function Editor() {
   }, [full.length, reduce]);
   return (
     <div className="editor">
-      <div className="editor__bar"><i /><i /><i /><span>ghostwriter: claude</span></div>
+      <div className="editor__bar"><i /><i /><i /><span>writer: grok</span></div>
       <pre className="editor__text">{full.slice(0, n)}<b className="editor__caret" /></pre>
     </div>
   );

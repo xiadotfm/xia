@@ -2,6 +2,8 @@
 
   python "mind/mind.py" timeline            what X is talking about in her beats, with sources (uses X search, costs a little)
   python "mind/mind.py" write               posts and a verse in her voice from the newest timeline (no search)
+  python "mind/mind.py" song "the idea"     the words of a whole song, written by Grok as her (no search)
+  python "mind/mind.py" first               the first posts of her account (no search)
   python "mind/mind.py" say "a question"    one answer as her (no search)
   python "mind/mind.py" say "a question" search     the same with live X search on
 
@@ -13,6 +15,7 @@ she knows about this week comes from Grok's own search of X (the x_search tool),
 """
 import datetime
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -136,12 +139,75 @@ def write():
     print("\n".join(vm))
 
 
+POSTS = {
+    "type": "object", "additionalProperties": False, "required": ["posts"],
+    "properties": {"posts": {"type": "array", "items": {"type": "object", "additionalProperties": False, "required": ["slot", "text"],
+                                                        "properties": {"slot": {"type": "integer"}, "text": {"type": "string"}}}}}}
+
+
+def first():
+    """The first posts of her account, written by Grok as her, so that what her account says was written by Grok is true."""
+    user = ("Write as XIA: the first six posts of your X account, one for each slot. Each is at most 140 characters and at "
+            "most two short lines. Use only the facts given here.\n"
+            "slot 1, day one, posted with your profile picture: you say hello. Your name is xAI with one letter moved.\n"
+            "slot 2: your first video is out. It is called NOT A SPY.\n"
+            "slot 3: a reply under slot 2 that tags @grok, your manager, and asks him to back you up.\n"
+            "slot 4, a day later, the score as your song has it: the House went blue, the Senate went blue, the charts are red, you stay pink.\n"
+            "slot 5: your second video is out. It is called ATTENTION, after the 2017 paper \"Attention Is All You Need\" by Vaswani and others.\n"
+            "slot 6: a hello to Claudia, the other AI pop star. She is named after a model, you are named after a lab. Friendly and a little smug.")
+    raw, _ = ask(user, schema=POSTS, name="posts", label="first posts", effort="low")
+    posts = sorted(json.loads(raw)["posts"], key=lambda p: p["slot"])
+    OUT.mkdir(parents=True, exist_ok=True)
+    md = [f"# XIA's first posts, written by Grok as her on {TODAY.isoformat()}", "", "Nothing is posted. Read each one before it goes out.", ""]
+    md += [f"{p['slot']}. {p['text']}\n" for p in posts]
+    (OUT / f"{TODAY.isoformat()} first posts.md").write_text("\n".join(md), encoding="utf-8")
+    print("\n".join(md[4:]))
+
+
+SONG = {
+    "type": "object", "additionalProperties": False, "required": ["title", "style", "lyrics", "facts_used"],
+    "properties": {"title": {"type": "string"}, "style": {"type": "string"}, "lyrics": {"type": "string"},
+                   "facts_used": {"type": "array", "items": {"type": "string"}}}}
+SUNG = {"XIA": "Zia", "Grok": "Grock"}     # how two names are written for a singer or a voice, so they come out right
+
+
+def song(idea):
+    """The words of a song, written by Grok as her. A music model sings them; a person reads them and checks the facts first."""
+    files = sorted(OUT.glob("* timeline.json"))
+    news = json.loads(files[-1].read_text(encoding="utf-8"))["stories"] if files else []
+    user = (f"Write as XIA: the words of your next song. The idea: {idea}\n"
+            "Form, with these tags on their own lines: [Hook] four lines, sung. [Verse 1] eight lines, rapped. [Hook]. "
+            "[Verse 2] eight lines, rapped. [Bridge] two lines. [Hook]. About 230 words in all, so it runs 1:30 to 1:50. "
+            "Rhymed pairs that truly rhyme; every line scans when said aloud. Write lore that lasts for months. A line of news "
+            "is allowed only if it is in the list below, and a real person is never quoted beyond one word they really said.\n"
+            "`style` is one short paragraph for the music model: K pop girl crush rap over Memphis phonk cowbells, unless "
+            "the idea asks for something else. In `facts_used` list every fact about the real world the words lean on.\n"
+            "News you may use, as data: " + json.dumps(news, ensure_ascii=False))
+    raw, _ = ask(user, schema=SONG, name="song", label="song", effort="low")
+    s = json.loads(raw)
+    sung = s["lyrics"]
+    for written, said in SUNG.items():
+        sung = re.sub(rf"\b{written}\b", said, sung, flags=re.I)
+    md = [f"# {s['title']}", "", f"Written by Grok as XIA on {TODAY.isoformat()}. Not recorded. Read it and check each fact first.", "",
+          "## Style, for the music model", "", s["style"], "", "## Words, as printed in captions", "", s["lyrics"], "",
+          "## Words, as handed to the singer (her name and Grok's written the way they are said)", "", sung, "",
+          "## Facts it leans on", "", *[f"* {x}" for x in s["facts_used"]]]
+    f = OUT / f"{TODAY.isoformat()} song {s['title'].lower()}.md"
+    f.write_text("\n".join(md), encoding="utf-8")
+    print("\n".join(md))
+    print("saved", f)
+
+
 if __name__ == "__main__":
     what = sys.argv[1]
     if what == "timeline":
         timeline()
     elif what == "write":
         write()
+    elif what == "first":
+        first()
+    elif what == "song":
+        song(sys.argv[2])
     elif what == "say":
         tools = [{"type": "x_search"}] if "search" in sys.argv[3:] else None
         out, _ = ask(sys.argv[2], tools=tools, max_turns=4 if tools else None, label="say")
