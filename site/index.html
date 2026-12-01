@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XIA</title>
+<meta name="description" content="XIA. An AI pop star, made in Memphis. One letter off.">
+<meta name="theme-color" content="#0C0C0E">
+<link rel="icon" href="/img/icon.png">
+<link rel="apple-touch-icon" href="/img/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="XIA">
+<meta property="og:description" content="An AI pop star, made in Memphis. One letter off.">
+<meta property="og:image" content="https://xia.fm/img/card.jpg">
+<meta property="og:url" content="https://xia.fm/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@xiadotfm">
+<style>
+  :root { --ink: #0C0C0E; --bone: #F0EEE8; --pink: #FF3EA5; --dim: #8a8a90; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: var(--ink); color: var(--bone);
+    font-family: ui-monospace, "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+    display: grid; grid-template-rows: 1fr auto; min-height: 100svh;
+  }
+  main { display: grid; place-items: center; padding: 16px; }
+  .stack { width: min(560px, 82vw); text-align: center; }
+  svg { width: 100%; height: auto; overflow: visible; display: block; }
+  .s { stroke: var(--bone); stroke-width: 19; stroke-linecap: round; fill: none; }
+  /* the mark starts as X A I. the I jumps over the A, lands second, turns pink and sits a little high. */
+  .a { animation: a 7s cubic-bezier(.6, 0, .3, 1) infinite; }
+  .i { animation: i 7s cubic-bezier(.6, 0, .3, 1) infinite; }
+  .line { animation: line 7s ease infinite; }
+  @keyframes a { 0%, 22% { transform: translateX(0); } 38%, 92% { transform: translateX(46px); } 100% { transform: translateX(0); } }
+  @keyframes i {
+    0%, 22% { transform: translate(0, 0); stroke: var(--bone); }
+    30% { transform: translate(-57px, -58px); stroke: var(--pink); }
+    38%, 92% { transform: translate(-115px, -12px); stroke: var(--pink); }
+    100% { transform: translate(0, 0); stroke: var(--bone); }
+  }
+  @keyframes line { 0%, 40% { opacity: 0; } 48%, 90% { opacity: 1; } 96%, 100% { opacity: 0; } }
+  .line { color: var(--pink); margin: 26px 0 0; font-size: clamp(15px, 3.6vw, 20px); letter-spacing: .02em; }
+  .soon { margin: 34px 0 0; font-size: clamp(22px, 5.4vw, 30px); font-weight: 700; }
+  a { color: var(--bone); text-underline-offset: 5px; text-decoration-color: var(--pink); }
+  a:hover, a:focus-visible { color: var(--pink); outline: none; }
+  .at { margin: 18px 0 0; font-size: clamp(15px, 3.6vw, 18px); color: var(--dim); }
+  .links { margin-top: 14px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px; font-size: clamp(15px, 3.6vw, 18px); }
+  .links a { padding: 6px 2px; }
+  footer { padding: 18px 16px 22px; text-align: center; color: var(--dim); font-size: 12px; line-height: 1.5; }
+  @media (prefers-reduced-motion: reduce) {
+    .a { animation: none; transform: translateX(46px); }
+    .i { animation: none; transform: translate(-115px, -12px); stroke: var(--pink); }
+    .line { animation: none; opacity: 1; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="stack">
+    <svg viewBox="-14 -30 269 146" role="img" aria-label="XIA">
+      <path class="s" d="M0 0 L80 100 M80 0 L0 100"/>
+      <g class="a"><path class="s" d="M107 100 L151 0 L195 100"/><path class="s" style="stroke-width:15" d="M125.8 66 L176.2 66"/></g>
+      <path class="s i" d="M231.5 0 L231.5 100"/>
+    </svg>
+    <p class="line">one letter off</p>
+    <p class="soon">coming soon.</p>
+    <p class="at">@xiadotfm</p>
+    <nav class="links" aria-label="XIA on other sites">
+      <a href="https://x.com/xiadotfm" rel="noopener">X</a>
+      <a href="https://www.instagram.com/xiadotfm/" rel="noopener">Instagram</a>
+      <a href="https://www.tiktok.com/@xiadotfm" rel="noopener">TikTok</a>
+      <a href="https://www.youtube.com/@xiadotfm" rel="noopener">YouTube</a>
+    </nav>
+  </div>
+</main>
+<footer>XIA is an AI artist. Fan work, not affiliated with xAI or Anthropic.</footer>
+</body>
+</html>
