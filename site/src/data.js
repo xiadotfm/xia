@@ -80,7 +80,7 @@ export const STACK = [
   { id: 'ownvoice', side: 'l', at: [49, 64], on: false, title: 'her own voice', body: 'A voice made only for her, on xAI.' },
   { id: 'brain', side: 'r', at: [56, 19], on: true, title: 'her brain', body: 'Grok 4.7 writes her posts and her verses, as her.' },
   { id: 'call', side: 'r', at: [67.5, 39], on: false, title: 'call xia', body: 'A live voice call with her, on this page.' },
-  { id: 'voice', side: 'r', at: [49, 48.5], on: true, title: 'her voice', body: 'Liora, one of xAI’s own voices. She says her name ZEE uh.' },
+  { id: 'voice', side: 'r', at: [49, 48.5], on: true, title: 'her voice', body: 'Liora, one of xAI’s own voices.' },
 ];
 
 export const TREE = [
