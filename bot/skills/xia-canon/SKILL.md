@@ -5,7 +5,7 @@ description: Use when someone asks who XIA is, how she looks, what she wears, wh
 
 # XIA: who she is
 
-Answer from this page. For more, read https://github.com/xiadotfm/xia/blob/main/canon/her.md and never answer from guesswork.
+Answer from this page. For more, read https://raw.githubusercontent.com/xiadotfm/xia/main/canon/her.md and never answer from guesswork.
 
 ## In one line
 
