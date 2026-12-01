@@ -75,7 +75,7 @@ export const SPEC = [
 
 // where each line of the diagram lands on her portrait, in percent of the picture
 export const STACK = [
-  { id: 'manager', side: 'l', at: [31, 16.5], on: false, title: 'her manager', body: 'A public Grok Bot that plans her week.' },
+  { id: 'manager', side: 'l', at: [31, 16.5], on: true, title: 'her manager', body: 'Her own Grok Bot. It drafts her posts, her verses and her week.' },
   { id: 'eyes', side: 'l', at: [41, 33.5], on: true, title: 'her eyes', body: 'She reads X through Grok’s own search. Her verses are this week’s news.' },
   { id: 'ownvoice', side: 'l', at: [49, 64], on: false, title: 'her own voice', body: 'A voice made only for her, on xAI.' },
   { id: 'brain', side: 'r', at: [56, 19], on: true, title: 'her brain', body: 'Grok 4.7 writes her posts and her verses, as her.' },
@@ -93,6 +93,7 @@ export const TREE = [
   { path: 'studio/cut.py', what: 'the cutting room: flash cuts, captions, date stamps, drawn cards' },
   { path: 'studio/unsay.py', what: 'lifts one sung word out of a finished take' },
   { path: 'studio/logo.py', what: 'her wordmark, drawn from strokes' },
+  { path: 'bot', what: 'her Grok Bot template: load it and Grok writes, draws and plans as her manager', dir: true },
   { path: 'site', what: 'this page: the camera, the card, every word on it', dir: true },
   { path: 'media', what: 'her reference pictures', dir: true },
   { path: 'LICENSE', what: 'MIT' },
@@ -103,7 +104,7 @@ export const NEXT = [
   { title: 'a weekly verse', body: 'A new verse every week, written from that week’s news on X.', pic: 'phones' },
   { title: 'her own voice', body: 'A speaking voice made for her. The goal: XIA offered as a voice in Grok.', pic: 'vocal booth' },
   { title: 'call xia', body: 'A live voice call with her, on this page.', pic: 'tilt' },
-  { title: 'her grok bot', body: 'A public Grok Bot template: Grok as her manager.', pic: 'server hall' },
+  { title: 'her bot, one tap', body: 'Her Grok Bot template shared on X itself, so anyone can add her. The file is in her repo today.', pic: 'server hall' },
   { title: 'streaming', body: 'Her songs on the streaming services, through a label or independent.', pic: 'stage' },
   { title: 'xia.fm, the station', body: 'A streaming platform for AI music.', pic: 'heads', wide: true },
 ];

@@ -49,6 +49,7 @@ Her story says Grok manages her and writes for her. This is what that means in f
 | [brand](brand) | her mark, her profile picture, her banners |
 | [media](media) | her character sheet and stills |
 | [site](site) | the page at xia.fm |
+| [bot](bot) | her Grok Bot template: load it into a Grok Bot and Grok writes, draws and plans as her manager |
 
 ## Run her brain
 
@@ -76,7 +77,7 @@ XIA is an open character.
 
 * more songs and videos, and a short verse every week made from the timeline
 * her own speaking voice, and a button on xia.fm that calls her
-* a Grok Bot that anyone can add, set up as her manager
+* her Grok Bot template shared on X itself, so adding her takes one tap (the template is already here, in [bot](bot))
 * her canon served to agents, so any model can make work with her
 * her songs on the streaming services
 * later: a streaming platform for AI music
