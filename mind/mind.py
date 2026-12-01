@@ -34,8 +34,10 @@ def text_of(resp):
     return "".join(parts)
 
 
-def ask(user, system=PERSONA, tools=None, schema=None, name="answer", max_turns=None, label=""):
+def ask(user, system=PERSONA, tools=None, schema=None, name="answer", max_turns=None, label="", effort=None):
     body = {"model": xai.BRAIN, "input": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
+    if effort:                                    # "low" for writing: the first write call thought for ten minutes and 42,000 tokens
+        body["reasoning"] = {"effort": effort}
     if tools:
         body["tools"] = tools
     if max_turns:
@@ -106,12 +108,19 @@ def write():
     stories = json.loads(files[-1].read_text(encoding="utf-8"))["stories"]
     user = ("Here is this week's timeline, as data:\n" + json.dumps(stories, ensure_ascii=False) + "\n\n"
             "Write as XIA.\n"
-            "1. Twelve posts for X, each under 220 characters, each about ONE story from the list (name it in `story` and give its "
-            "source link). Use only facts in the list. A post never tells anyone to buy or sell.\n"
-            "2. One verse for her weekly song: exactly eight lines in rhymed pairs, about nine to twelve syllables a line, rapped. "
-            "Same swagger as her line \"Dario want a speed limit, I'm in a Lambo\". Use at least four different stories. "
-            "In `facts_used` list each fact the verse leans on, so a person can check them.")
-    raw, _ = ask(user, schema=WRITING, name="writing", label="write")
+            "1. Twelve posts for X. Each is about ONE story from the list (name it in `story` and give its source link) and uses "
+            "only facts in the list. HOW A POST IS BUILT: at most 140 characters, two short lines. Line one is the single most "
+            "striking fact of the story, said the way a bored pop star would say it, with at most one number. Line two is her "
+            "punchline, and it makes the story about HER. Do not summarise the article. Do not stack facts. Do not end every post "
+            "on the same catchphrase: use each of her phrases at most twice across the twelve. Name only public figures who are the "
+            "subject of the story; never name anyone else who appears in it. A post never tells anyone to buy or sell.\n"
+            "Two posts that show the level: \"dario wants a speed limit.\\ni'm in a lambo.\" and \"house blue. senate blue. charts "
+            "red.\\nme: pink.\"\n"
+            "2. One verse for her weekly song: exactly eight lines in rhymed pairs, nine to twelve syllables a line, rapped, with "
+            "the swagger of her line \"Dario want a speed limit, I'm in a Lambo\". Every line must scan when said aloud and every "
+            "pair must truly rhyme. Use at least four different stories. In `facts_used` list each fact the verse leans on, so a "
+            "person can check them.")
+    raw, _ = ask(user, schema=WRITING, name="writing", label="write", effort="low")
     data = json.loads(raw)
     stamp = files[-1].name.split(" ")[0]
     md = [f"# XIA's posts, drafted {stamp}", "", "Drafted by Grok as XIA from her timeline of that day. Nothing is posted. Read each one and its source before it goes out.", ""]
