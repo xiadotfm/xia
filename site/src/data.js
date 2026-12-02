@@ -102,7 +102,7 @@ export const TREE = [
 // Her coin. `live` is switched by hand on the day it trades: until then the page says "coming soon." and stops.
 export const COIN = {
   ticker: '$xia',
-  address: '9y3xMeZX8MFsDaAVLLjN3nixnE5ieEuuhGw6VRCwpump',
+  address: 'A9HwEvn65sNC9gqChTqztv9paNPor2zZ6b1D4Lw6pump',
   what: 'It funds her career and what comes next.',
   note: 'On Solana. This is the only address that is hers.',
   live: false,
