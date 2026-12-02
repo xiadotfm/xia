@@ -102,9 +102,9 @@ export const TREE = [
 export const NEXT = [
   { title: 'more videos', body: 'Video three, then the rest.', pic: 'practice' },
   { title: 'a weekly verse', body: 'A new verse every week, written from that week’s news on X.', pic: 'phones' },
-  { title: 'her own voice', body: 'A speaking voice made for her. The goal: XIA offered as a voice in Grok.', pic: 'vocal booth' },
-  { title: 'call xia', body: 'A live voice call with her, on this page.', pic: 'tilt' },
+  { title: 'her own voice', body: 'A voice made for her, and a live call with her on this page. The goal: XIA as a voice in Grok.', pic: 'vocal booth' },
   { title: 'her bot, one tap', body: 'Her Grok Bot template shared on X itself, so anyone can add her. The file is in her repo today.', pic: 'server hall' },
-  { title: 'streaming', body: 'Her songs on the streaming services, through a label or independent.', pic: 'stage' },
+  { title: 'the label', body: 'A record label built around her. XIA is the face.', pic: 'tilt' },
+  { title: 'streaming', body: 'Her songs on the streaming services, released through the label.', pic: 'stage' },
   { title: 'xia.fm, the station', body: 'A streaming platform for AI music.', pic: 'heads', wide: true },
 ];

@@ -79,8 +79,9 @@ XIA is an open character.
 * her own speaking voice, and a button on xia.fm that calls her
 * her Grok Bot template shared on X itself, so adding her takes one tap (the template is already here, in [bot](bot))
 * her canon served to agents, so any model can make work with her
-* her songs on the streaming services
-* later: a streaming platform for AI music
+* a record label built around her, with XIA as its face
+* her songs on the streaming services, released through the label
+* later: xia.fm as a streaming platform for AI music
 
 ## Not official
 
