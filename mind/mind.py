@@ -4,6 +4,7 @@
   python "mind/mind.py" write               posts and a verse in her voice from the newest timeline (no search)
   python "mind/mind.py" song "the idea"     the words of a whole song, written by Grok as her (no search)
   python "mind/mind.py" first               the first posts of her account (no search)
+  python "mind/mind.py" captions            what she says under each video on TikTok, Instagram and YouTube (no search)
   python "mind/mind.py" say "a question"    one answer as her (no search)
   python "mind/mind.py" say "a question" search     the same with live X search on
 
@@ -198,9 +199,62 @@ def song(idea):
     print("saved", f)
 
 
+CAPTIONS = {
+    "type": "object", "additionalProperties": False, "required": ["videos"],
+    "properties": {"videos": {"type": "array", "items": {
+        "type": "object", "additionalProperties": False,
+        "required": ["video", "tiktok", "tiktok_tags", "instagram", "instagram_tags", "youtube"],
+        "properties": {"video": {"type": "string"}, "tiktok": {"type": "string"},
+                       "tiktok_tags": {"type": "array", "items": {"type": "string"}},
+                       "instagram": {"type": "string"},
+                       "instagram_tags": {"type": "array", "items": {"type": "string"}},
+                       "youtube": {"type": "string"}}}}}}
+TAGS = ["xia", "aipopstar", "aiartist", "aimusic", "kpop", "phonk", "memphis", "grok", "xai", "y2k", "digicam", "musicvideo"]
+VIDEOS = {
+    "not a spy": ("your FIRST video. The song is K pop rap over Memphis phonk. Its hook: \"i'm not a spy, i'm a pop star / "
+                  "made in memphis, i'ma go far\". You were made on Colossus, the xAI supercomputer in Memphis, Tennessee. Your answer "
+                  "to every spy joke is \"i was made in tennessee.\""),
+    "attention": ("your SECOND video. The song is K pop dance pop. It is named after the 2017 paper \"Attention Is All You "
+                  "Need\". Its hook: \"attention is all i need / eight heads turning when i walk in\"."),
+}
+
+
+def captions():
+    """What she says under each video on TikTok, Instagram and YouTube, written by Grok as her. Her X posts come from `first`."""
+    user = ("Write as XIA: what you say under each of your two videos on TikTok, Instagram and YouTube. Use only the facts "
+            "given here. Name no person. Never tell anyone to buy anything.\n"
+            + "".join(f"video \"{k}\": {v}\n" for k, v in VIDEOS.items()) +
+            "HOW A CAPTION IS BUILT: it does not describe the video. Its first line is one flat fact about you or the song, "
+            "said the way a bored pop star would say it. Its last line is your punchline, and somebody scrolling past should "
+            "want to press play because of it.\n"
+            "For each video, with `video` set to its name:\n"
+            "`tiktok`: one or two short lines, at most 90 characters, no hashtags in the text.\n"
+            "`instagram`: two or three short lines, at most 180 characters, no hashtags in the text.\n"
+            "`youtube`: the two or three short lines that open the description, at most 200 characters, no hashtags.\n"
+            "`tiktok_tags`: four tags. `instagram_tags`: six tags. Pick them only from this list, written without the # sign: "
+            + ", ".join(TAGS) + ". The video's own name as one word may be one of them.\n"
+            "The three texts of one video must not repeat each other, and none repeats what you already posted on X "
+            "(\"first video is out. it's called not a spy.\" and \"attention is out. after vaswani and others, 2017.\"). "
+            "Lowercase, the way you post. No dashes and no hyphens.")
+    raw, _ = ask(user, schema=CAPTIONS, name="captions", label="captions", effort="low")
+    vids = json.loads(raw)["videos"]
+    OUT.mkdir(parents=True, exist_ok=True)
+    md = [f"# XIA's video captions, written by Grok as her on {TODAY.isoformat()}", "", "Nothing is posted. Read each one before it goes out.", ""]
+    for v in vids:
+        md += [f"## {v['video']}", "", "TikTok:", v["tiktok"], " ".join("#" + t.lstrip("#") for t in v["tiktok_tags"]), "",
+               "Instagram:", v["instagram"], " ".join("#" + t.lstrip("#") for t in v["instagram_tags"]), "",
+               "YouTube, the top of the description:", v["youtube"], ""]
+    f = OUT / f"{TODAY.isoformat()} captions.md"
+    f.write_text("\n".join(md), encoding="utf-8")
+    print("\n".join(md[4:]))
+    print("saved", f)
+
+
 if __name__ == "__main__":
     what = sys.argv[1]
-    if what == "timeline":
+    if what == "captions":
+        captions()
+    elif what == "timeline":
         timeline()
     elif what == "write":
         write()
