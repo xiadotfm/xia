@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { Mark, Photo, pic } from './bits.jsx';
 import { CARD, useCamera } from './camera.jsx';
-import { HANDLE, NEXT, REPO, SOCIALS, TREE } from './data.js';
+import { COIN, HANDLE, NEXT, REPO, SOCIALS, TREE } from './data.js';
 
 const CLONE = `git clone ${REPO}`;
 
@@ -57,6 +57,28 @@ export function Next() {
           </li>
         ))}
       </ul>
+    </section>
+  );
+}
+
+/** Her coin, right under the roadmap it pays for: what it is for, and the one address, to copy. */
+export function Coin() {
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(COIN.address); setCopied(true); setTimeout(() => setCopied(false), 1800); } catch { /* the address can still be selected by hand */ }
+  };
+  return (
+    <section className="sec sec--pink" id="coin">
+      <p className="label sec__label">her coin</p>
+      <h2 className="sec__h">{COIN.ticker}<br />funds her.</h2>
+      <p className="coin__say">{COIN.what}</p>
+      <p className="label coin__state">{COIN.live ? 'live.' : 'coming soon.'}</p>
+      <div className="coin__addr">
+        <code>{COIN.address}</code>
+        <button className="pill pill--small pill--pink" type="button" onClick={copy}>{copied ? 'copied' : 'copy'}</button>
+      </div>
+      <p className="coin__note">{COIN.note}</p>
+      {COIN.live && <a className="pill coin__go" href={`https://pump.fun/coin/${COIN.address}`} rel="noopener">see it on pump.fun</a>}
     </section>
   );
 }

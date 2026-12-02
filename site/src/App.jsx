@@ -5,9 +5,9 @@ import Hero from './Hero.jsx';
 import Watch, { Theater } from './Watch.jsx';
 import Spec from './Spec.jsx';
 import Stack from './Stack.jsx';
-import { Foot, Next, Open, Roll } from './More.jsx';
+import { Coin, Foot, Next, Open, Roll } from './More.jsx';
 
-const NAV = [['watch', 'watch'], ['her', 'her'], ['inside', 'xai'], ['open', 'open source'], ['next', 'roadmap']];
+const NAV = [['watch', 'watch'], ['her', 'her'], ['inside', 'xai'], ['open', 'open source'], ['next', 'roadmap'], ['coin', '$xia']];
 
 /** The strip along the top is the camera's own display: where you are, sound, and how many shots are on the card. */
 function Hud() {
@@ -42,6 +42,7 @@ export default function App() {
         <Stack />
         <Open />
         <Next />
+        <Coin />
         <Roll />
       </main>
       <Foot />

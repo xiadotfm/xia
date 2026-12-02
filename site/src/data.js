@@ -99,6 +99,15 @@ export const TREE = [
   { path: 'LICENSE', what: 'MIT' },
 ];
 
+// Her coin. `live` is switched by hand on the day it trades: until then the page says "coming soon." and stops.
+export const COIN = {
+  ticker: '$xia',
+  address: '9y3xMeZX8MFsDaAVLLjN3nixnE5ieEuuhGw6VRCwpump',
+  what: 'It funds her career and what comes next.',
+  note: 'On Solana. This is the only address that is hers.',
+  live: false,
+};
+
 export const NEXT = [
   { title: 'more videos', body: 'Video three, then the rest.', pic: 'practice' },
   { title: 'a weekly verse', body: 'A new verse every week, written from that week’s news on X.', pic: 'phones' },
