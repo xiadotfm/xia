@@ -105,7 +105,7 @@ export const COIN = {
   address: 'A9HwEvn65sNC9gqChTqztv9paNPor2zZ6b1D4Lw6pump',
   what: 'It funds her career and what comes next.',
   note: 'On Solana. This is the only address that is hers.',
-  live: false,
+  live: true,
 };
 
 export const NEXT = [
